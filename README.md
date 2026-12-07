@@ -1,6 +1,6 @@
 # Huurbaken — Elementor WordPress Theme (v3.19.0)
 
-Bespoke Elementor WordPress theme for **Huurbaken** (Build the complete website for Huurbaken — a fictional German company that buys rented homes and buildings directly from their owners.
+Elementor WordPress theme for **Huurbaken** (Build the complete website for Huurbaken — a fictional German company that buys rented homes and buildings directly from their owners.
 Primary website goal: Property owners leave their details so Huurbaken can contact them).
 
 ## Required Free Plugins (WordPress.org)
