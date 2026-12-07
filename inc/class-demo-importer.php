@@ -76,6 +76,7 @@ class Huurbaken_Demo_Importer {
 		$media_map = self::import_theme_images();
 
 		$home_id = self::create_elementor_home_page( $assessment_form_id, $media_map );
+		self::create_privacy_policy_page();
 		self::setup_menus();
 		self::create_hfe_header_and_footer_templates( $media_map );
 
@@ -139,19 +140,35 @@ class Huurbaken_Demo_Importer {
 			return;
 		}
 
-		$header_settings = array(
-			'logo_source' => 'auto',
-			'brand_name'  => 'Huurbaken',
-			'brand_sub'   => 'DIRECT PROPERTY ACQUISITIONS',
-		);
-
-		$footer_settings = array();
-		if ( ! empty( $media_map['huurbaken-logo-light.svg'] ) ) {
-			$footer_settings['footer_logo'] = array(
-				'id'  => (int) $media_map['huurbaken-logo-light.svg']['id'],
-				'url' => (string) $media_map['huurbaken-logo-light.svg']['url'],
+			// Matches the live site header. The live site uses a custom uploaded logo;
+			// the importer uses the bundled theme logo (logo_source = auto) instead.
+			$header_settings = array(
+				'logo_source' => 'auto',
+				'brand_name'  => 'Huurbaken',
+				'brand_sub'   => 'DIRECT PROPERTY BUYER - GERMANY',
+				'cta_text'    => 'Sell Your Property',
+				'logo_height' => array( 'unit' => 'px', 'size' => 55, 'sizes' => array() ),
 			);
-		}
+
+			// Matches the live site footer (text brand title, no footer logo image).
+			$footer_settings = array(
+				'brand_title'    => 'Huurbaken - Direct Property Acquisitions',
+				'address_line'   => 'Ready to sell Contact us! - info@huurbaken.com - +49 30 5683 7890',
+				'copyright_line' => '© 2026 Huurbaken GmbH. All rights reserved.',
+				'footer_links'   => array(
+					array( '_id' => '67afeb3', 'label' => 'What We Buy', 'url' => array( 'url' => '/#hb-what-we-buy' ) ),
+					array( '_id' => '5a72b3b', 'label' => 'Properties', 'url' => array( 'url' => '/#hb-properties' ) ),
+					array( '_id' => '8d4ce94', 'label' => 'Privacy Policy', 'url' => array( 'url' => '/privacy-policy/' ) ),
+					array( '_id' => '9194ce6', 'label' => 'Imprint', 'url' => array( 'url' => '/#hb-assessment' ) ),
+				),
+				'social_links'   => array(
+					array( '_id' => 'a8c6007', 'network' => 'linkedin', 'url' => array( 'url' => '#' ) ),
+					array( '_id' => 'c533e79', 'network' => 'xing', 'url' => array( 'url' => '#' ) ),
+					array( '_id' => '64b31e5', 'network' => 'facebook', 'url' => array( 'url' => '#' ) ),
+					array( '_id' => 'dea8db0', 'network' => 'instagram', 'url' => array( 'url' => '#' ) ),
+					array( '_id' => '088b4a9', 'network' => 'youtube', 'url' => array( 'url' => '#' ) ),
+				),
+			);
 
 		$templates = array(
 			array(
@@ -684,27 +701,130 @@ class Huurbaken_Demo_Importer {
 			);
 		}
 
-		$home_data = array(
-			self::wrap_widget_section( 'home_hero', 'hb_hero', $hero_settings ),
-			self::wrap_widget_section( 'home_comp', 'hb_comparison', array() ),
-			self::wrap_widget_section( 'home_what', 'hb_what_we_buy', $what_settings ),
-			self::wrap_widget_section( 'home_steps', 'hb_process_steps', array() ),
-			self::wrap_widget_section(
-				'home_props',
-				'hb_properties_grid',
-				array(
-					'heading' => 'A selection of our properties.',
-				)
-			),
-			self::wrap_widget_section(
-				'home_form',
-				'hb_form_section',
-				array(
-					'section_id' => 'hb-assessment',
-					'metform_id' => (string) $assessment_form_id,
-				)
-			),
-			self::wrap_widget_section( 'home_faq', 'hb_faq', array() ),
+			$home_data = array(
+				self::wrap_widget_section(
+					'home_hero',
+					'hb_hero',
+					array_merge(
+						$hero_settings,
+						array(
+							'eyebrow'            => 'Your trusted real estate partner',
+							'headline'           => "A direct way to sale \nyour rented property.",
+							'description'        => 'We buy your rented apartments, houses, and residential buildings from private owners across Germany. Your tenants can remain in the same place, and you can sell without the need for brokers or public listings.',
+							'primary_btn_text'   => 'Sell Your Property',
+							'secondary_btn_text' => '+49 30 5683 7890',
+							'secondary_btn_link' => array( 'url' => 'tel:+493056837890', 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '' ),
+							'quote_kicker_left'  => 'DIRECT ACQUISITION',
+							'quote_kicker_right' => 'BERLIN · NRW · NATIONWIDE',
+							'quote_text'         => '“When selling a rented home or apartment block, traditional buyers walk away. Because we buy long-term, we don’t.”',
+							'quote_footer_note'  => 'Existing tenants are staying protected.',
+							'quote_link_text'    => 'Read More →',
+							'trust_items'        => array(
+								array( '_id' => 'e5a98fd', 'title' => 'Direct Buyer', 'desc' => 'We buy directly with our own funds — no brokers.' ),
+								array( '_id' => '48a812e', 'title' => '0% Commission', 'desc' => 'No brokerage fees or hidden costs for sellers.' ),
+								array( '_id' => '6ba3192', 'title' => 'Tenants Stay', 'desc' => 'Existing leases remain untouched.' ),
+							),
+						)
+					)
+				),
+				self::wrap_widget_section(
+					'home_comp',
+					'hb_comparison',
+					array(
+						'section_id'  => 'hb-why-us',
+						'eyebrow'     => 'Sell directly with us',
+						'heading'     => 'Why selling a tenanted property to Huurbaken is simpler.',
+						'description' => 'In Germany, regular homebuyers hesitate to buy rented homes. Broker campaigns drag on for months with repeated viewings, tenant anxiety, and high commission fees. We buy directly as an experienced residential investor.',
+						'link_text'   => 'See our process in detail →',
+						'rows'        => array(
+							array( '_id' => '99ea1a1', 'factor' => 'Speed & Timing', 'huurbaken_val' => 'Offer in 48 hours · Close in 4–8 weeks', 'broker_val' => 'Typically 6–12 months on open market' ),
+							array( '_id' => 'db63c59', 'factor' => 'Broker Commission', 'huurbaken_val' => '0% commission — we buy with own capital', 'broker_val' => '3.57% – 7.14% agency fees' ),
+							array( '_id' => '6597070', 'factor' => 'Tenant Privacy', 'huurbaken_val' => 'One discreet visit — no public listings', 'broker_val' => 'Public ads & dozens of viewings' ),
+							array( '_id' => '5847195', 'factor' => 'Maintenance & Leases', 'huurbaken_val' => 'Bought as-is — no renovations required', 'broker_val' => 'Pressure to vacate or refurbish first' ),
+						),
+					)
+				),
+				self::wrap_widget_section(
+					'home_what',
+					'hb_what_we_buy',
+					array_merge(
+						$what_settings,
+						array(
+							'section_id'    => 'hb-what-we-buy',
+							'eyebrow'       => 'WHAT WE BUY',
+							'heading'       => 'From one rented flat to an entire residential building.',
+							'subtitle'      => 'Whether you own a single tenanted apartment, a multi-family block, or an inherited estate anywhere in Germany — we evaluate every asset directly.',
+							'overlay_title' => 'Tenants stay. We buy as-is.',
+							'overlay_sub'   => 'No renovation · No vacancy needed · German notary transfer',
+							'cards'         => array(
+								array( '_id' => '70156e3', 'num' => '01', 'title' => 'Rented Houses', 'desc' => 'Single-family and semi-detached rented homes (Einfamilienhäuser) with long-term tenants.', 'cta_label' => 'Sell a rented house →', 'form_value' => 'Rented House' ),
+								array( '_id' => '6af58c0', 'num' => '02', 'title' => 'Rented Apartments / Flats', 'desc' => 'Individual tenanted condominiums (Eigentumswohnungen) or small apartment packages across Germany.', 'cta_label' => 'Sell a rented flat →', 'form_value' => 'Rented Flat' ),
+								array( '_id' => 'c43f007', 'num' => '03', 'title' => 'Apartment Buildings (MFH)', 'desc' => 'Multi-family residential blocks (Mehrfamilienhäuser) from 3 to 40+ units, including mixed-use corner houses.', 'cta_label' => 'Sell an apartment building →', 'form_value' => 'Apartment Building' ),
+								array( '_id' => '62aeb63', 'num' => '04', 'title' => 'Multiple Properties & Estates', 'desc' => 'Inherited estates, cross-border portfolios, or multiple German holdings transferred in one discreet deal.', 'cta_label' => 'Sell a portfolio →', 'form_value' => 'Multiple Properties' ),
+							),
+						)
+					)
+				),
+				self::wrap_widget_section(
+					'home_steps',
+					'hb_process_steps',
+					array(
+						'section_id' => 'hb-how-it-works',
+						'eyebrow'    => 'HOW IT WORKS',
+						'heading'    => 'A simpler way to sell your property, from zero to endings.',
+						'right_note' => 'No Obligation. Just a Conversation.',
+						'steps'      => array(
+							array( '_id' => 'ddfb6ff', 'step_number' => '01', 'step_title' => 'Leave Your Details', 'step_desc' => 'Complete the short confidential form with your city, property type, and contact info.' ),
+							array( '_id' => 'd8c30fb', 'step_number' => '02', 'step_title' => 'Personal Contact', 'step_desc' => 'An acquisition partner contacts you personally in English or Dutch with a transparent initial offer.' ),
+							array( '_id' => 'fe9f6b0', 'step_number' => '03', 'step_title' => 'One Discreet Visit', 'step_desc' => 'A single calm walkthrough or document review — zero disturbance to your existing tenants.' ),
+							array( '_id' => '4b81c64', 'step_number' => '04', 'step_title' => 'Notary & Payout', 'step_desc' => 'Clean notarized signing before a German Notar with verified capital and direct bank transfer.' ),
+						),
+					)
+				),
+				self::wrap_widget_section(
+					'home_props',
+					'hb_properties_grid',
+					array(
+						'section_id'       => 'hb-properties',
+						'eyebrow'          => 'RECENT ACQUISITIONS',
+						'heading'          => 'Our latest properties.',
+						'subtitle'         => 'Examples of rented apartments, houses, and multi-family residential buildings we have acquired directly across Germany.',
+						'archive_btn_text' => 'All Properties',
+						'cta_btn_text'     => 'Sell Your Property',
+					)
+				),
+				self::wrap_widget_section(
+					'home_form',
+					'hb_form_section',
+					array(
+						'section_id'     => 'hb-assessment',
+						'metform_id'     => (string) $assessment_form_id,
+						'eyebrow'        => 'CONFIDENTIAL ASSESSMENT',
+						'heading'        => 'Leave your details. We will contact you very soon.',
+						'description'    => 'No obligation, zero brokerage fees, and complete discretion for you and your tenants.',
+						'desk_title'     => 'DIRECT ACQUISITION DESK',
+						'desk_phone'     => '+49 30 5683 7890',
+						'desk_email'     => 'info@huurbaken.com',
+						'desk_languages' => 'English · Nederlands · Deutsch',
+						'privacy_note'   => 'Your details are treated with strict confidentiality and are never shared with brokers or third parties.',
+					)
+				),
+				self::wrap_widget_section(
+					'home_faq',
+					'hb_faq',
+					array(
+						'section_id' => 'hb-faq',
+						'eyebrow'    => 'COMMON QUESTIONS',
+						'heading'    => 'Common questions from property owners.',
+						'subtitle'   => 'Clear answers before we speak.',
+						'items'      => array(
+							array( '_id' => 'd6b6ae5', 'question' => 'Do I have to inform my tenants before selling?', 'answer' => 'No. Under German law (Kauf bricht nicht Miete), existing rental contracts remain completely untouched. We handle valuation and due diligence discreetly without contacting or unsettling your tenants.' ),
+							array( '_id' => '21200b4', 'question' => 'My building needs maintenance or has older leases — will you still buy?', 'answer' => 'Yes. We buy rented properties strictly as-is. Whether your building has deferred maintenance, long-standing leases, or partial vacancies, we evaluate it directly without asking you to renovate first.' ),
+							array( '_id' => '5de3e72', 'question' => 'Are you a real estate broker or a direct investor?', 'answer' => 'We are a direct residential buyer purchasing with our own capital — not a broker or agency. You pay 0% commission and deal directly with the decision-makers from first call to German notary.' ),
+							array( '_id' => '5b1ca81', 'question' => 'What happens after I submit the form?', 'answer' => 'Within 48 hours, an acquisition partner reaches out personally (in English, Dutch, or German) to discuss your property and provide a transparent, non-binding initial offer.' ),
+						),
+					)
+				),
 		);
 
 		$existing = get_page_by_path( 'home', OBJECT, 'page' );
@@ -732,6 +852,66 @@ class Huurbaken_Demo_Importer {
 		}
 
 		return 0;
+	}
+
+	/**
+	 * Create the Privacy Policy page (same copy as the live site) and register it
+	 * as the site's WordPress privacy page. An existing page is never overwritten
+	 * once it has content, so owner edits survive a re-import.
+	 *
+	 * @return int Page ID.
+	 */
+	private static function create_privacy_policy_page() {
+		$existing = get_page_by_path( 'privacy-policy', OBJECT, 'page' );
+		if ( ! $existing ) {
+			$drafts = get_posts(
+				array(
+					'post_type'      => 'page',
+					'post_status'    => 'draft',
+					'name'           => 'privacy-policy',
+					'posts_per_page' => 1,
+				)
+			);
+			$existing = $drafts ? $drafts[0] : null;
+		}
+
+		if ( $existing && '' !== trim( wp_strip_all_tags( $existing->post_content ) ) && 'draft' !== $existing->post_status ) {
+			$page_id = (int) $existing->ID;
+		} else {
+			$content = '<h2>1. Who is responsible</h2>
+<p>Huurbaken GmbH<br>——, —– —–, Germany<br>Email: info@huurbaken.com<br>Phone: +49 30 5683 7890<br>Managing director: —-</p>
+<p>This policy explains how we handle your personal data when you visit our website or send us an inquiry.</p>
+<h2>2. What data we collect and why</h2>
+<h3>a) Your inquiry form</h3>
+<p>When you submit the assessment form, we collect:<br>– Property type (rented house, rented apartment, apartment building, multiple properties)<br>– City or postcode, number of units, and annual rent (optional)<br>– Your full name, phone or WhatsApp number, and email address<br>– Your preferred language (English, Dutch, German)<br>– Your message (optional)</p>
+<h3>b) Contact via email or phone</h3>
+<p>If you write or call us, we use your details only to answer you.</p>
+<h3>d) Language preference</h3>
+<p>When you switch between English and Dutch, your choice is saved in your browser (local storage, key hb_lang) so the site opens in your language. It stays on your device and is not sent to us. You can delete it in your browser settings.</p>
+<h2>3. Who receives your data</h2>
+<p>– Our team: only staff who handle inquiries.<br>– Property professionals, notaries, or valuers: only if you agree to a sale process and only as needed.<br>– Authorities: only if the law requires it.</p>
+<p>We do not sell your data and do not share it with brokers or advertisers.</p>';
+
+			$args = array(
+				'post_title'   => 'Privacy Policy',
+				'post_name'    => 'privacy-policy',
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_content' => $content,
+			);
+			if ( $existing ) {
+				$args['ID'] = $existing->ID;
+				$page_id    = wp_update_post( $args );
+			} else {
+				$page_id = wp_insert_post( $args );
+			}
+			if ( is_wp_error( $page_id ) || ! $page_id ) {
+				return 0;
+			}
+		}
+
+		update_option( 'wp_page_for_privacy_policy', (int) $page_id );
+		return (int) $page_id;
 	}
 
 	/**
