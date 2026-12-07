@@ -1,6 +1,6 @@
 # Huurbaken — Elementor WordPress Theme (v3.19.0)
 
-Bespoke Elementor WordPress theme for **Huurbaken** (Build the complete website for Huurbaken — a fictional German company that buys rented homes and buildings directly from their owners.
+Elementor WordPress theme for **Huurbaken** (Build the complete website for Huurbaken — a fictional German company that buys rented homes and buildings directly from their owners.
 Primary website goal: Property owners leave their details so Huurbaken can contact them).
 
 ## Required Free Plugins (WordPress.org)
@@ -61,7 +61,7 @@ Always bump `HUURBAKEN_VERSION` (and the `Version:` line in `style.css`) when yo
 ## Bilingual EN ↔ NL Switcher
 
 - Instant client-side switching with `?lang=nl` URL and `localStorage` (`hb_lang`) persistence; sets `<html lang="nl-NL">`.
-- Translations live in `NL_DICT` in `assets/js/huurbaken.js`, keyed by the **exact English text** (whitespace-normalized). Input placeholders use `NL_PLACEHOLDERS`. To translate new copy, add the English text as the key. If a string is still English in NL mode, its key does not match the text on the page (typos and trailing spaces count). The dictionary also covers the Privacy Policy page (`// Privacy policy page` block) and form success/validation messages. When you edit a translated sentence in Elementor, update its key to match, or the sentence falls back to English in NL mode.
+- Translations live in `NL_DICT` in `assets/js/huurbaken.js`, keyed by the **exact English text** (whitespace-normalized). Input placeholders use `NL_PLACEHOLDERS`. To translate new copy, add the English text as the key. If a string is still English in NL mode, its key does not match the text on the page (typos and trailing spaces count).
 - MetForm content is translated after React renders via a `MutationObserver`.
 - Dutch-specific CSS is scoped to `html[lang^="nl"]` in `huurbaken-overrides.css`: compact menu font on narrow desktops, an arrow-only header CTA up to 1330px (Dutch labels are longer), and a 2×2 property-type grid in the form.
 
@@ -79,3 +79,10 @@ Checked for horizontal overflow at 320, 360, 390, 430, 600, 768, 820, 1024, 1025
 - Keep one definition per feature. Do not re-declare a rule in a later block; edit the existing block instead. The v3.19.0 cleanup removed the superseded scroll-shrink animations, the menu numbering counters, a duplicate `hbPulse` keyframe, and an old language-button rule.
 - Theme rules in `huurbaken.css` use `!important` in places (MetForm pills, buttons). A new override on those elements needs the same selector specificity plus `!important`.
 - Check CSS brace balance after editing `huurbaken-overrides.css`. A single stray `}` makes the browser skip the next rule (v3.19.0 fixed one that disabled the secondary `.hb-btn-white` button styles).
+
+
+
+
+
+
+
