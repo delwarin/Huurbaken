@@ -1,0 +1,44 @@
+/*
+Theme Name: Huurbaken
+Theme URI: https://huurbaken.nl
+Author: Huurbaken
+Author URI: https://umaerislam.com
+Description: Elementor-based WordPress theme for Huurbaken — direct German residential property acquisition platform. Requires free Elementor, MetForm (Elementor Form Builder), and Elementor Header & Footer Builder (HFE). Includes Image Gallery with Lightbox Popup, separate editable Elementor Header & Footer templates, bilingual EN/NL switcher, and one-click starter import.
+Version: 3.19.0
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 7.4
+Requires Plugins: elementor, metform, header-footer-elementor
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: huurbaken
+Tags: real-estate, image-gallery, elementor, full-width-template, custom-menu, featured-images, translation-ready
+*/
+
+:root {
+	--hb-cream: #DDD7CB;
+	--hb-cream-soft: #F5F2EC;
+	--hb-white: #FFFFFF;
+	--hb-forest: #132B23;
+	--hb-forest-deep: #0D1F19;
+	--hb-forest-hover: #1B3B30;
+	--hb-gold: #A68A5B;
+	--hb-gold-light: #C7AD7F;
+	--hb-gold-text: #6F5A30;
+	--hb-ink: #16241F;
+	--hb-muted: #4A5651;
+	--hb-muted-light: rgba(244, 241, 234, 0.72);
+	--hb-border: rgba(19, 43, 35, 0.12);
+	--hb-border-strong: rgba(19, 43, 35, 0.24);
+	--hb-border-light: rgba(244, 241, 234, 0.16);
+	--hb-font-serif: 'Cormorant Garamond', 'DM Serif Display', Georgia, serif;
+	--hb-font-display: 'DM Serif Display', Georgia, serif;
+	--hb-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--hb-radius-xs: 3px;
+	--hb-radius-sm: 6px;
+	--hb-radius-md: 10px;
+	--hb-shadow-sm: 0 2px 14px rgba(13, 31, 25, 0.05);
+	--hb-shadow-md: 0 12px 34px rgba(13, 31, 25, 0.09);
+	--hb-container: 1200px;
+	--hb-transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
